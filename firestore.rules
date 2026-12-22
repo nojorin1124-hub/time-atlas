@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(id) { return request.auth != null && request.auth.uid == id; }
+  function noEntertainment(d) { return !('activeTimer' in d) || d.activeTimer == null || !('mode' in d.activeTimer) || d.activeTimer.mode != 'sns'; }
+  match /users/{id} {
+   allow read: if owner(id);
+   allow create: if owner(id) && noEntertainment(request.resource.data) && request.resource.data.get('snsBalance',0) == 0;
+   allow update: if owner(id) && request.resource.data.get('snsBalance',0) == resource.data.get('snsBalance',0)
+     && ((noEntertainment(resource.data) && noEntertainment(request.resource.data))
+       || request.resource.data.get('activeTimer',null) == resource.data.get('activeTimer',null));
+   match /calendarDays/{day} { allow read, write: if owner(id); }
+  }
+  match /entitlements/{id} {
+   allow read: if owner(id);
+   allow write: if false;
+   match /grants/{grant} { allow read: if owner(id); allow write: if false; }
+  }
+ }
+}

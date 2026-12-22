@@ -1,0 +1,2 @@
+import {Home,CalendarDays,Timer,Palette,Settings} from 'lucide-react';
+export default function Navigation({page,setPage}:{page:string,setPage:(x:string)=>void}){const items=[['home','ホーム',Home],['calendar','カレンダー',CalendarDays],['timer','タイマー',Timer],['themes','テーマ',Palette],['settings','設定',Settings]];return <nav className="nav">{items.map(([id,label,I]:any)=><button key={id} className={page===id?'active':''} onClick={()=>setPage(id)}><I size={20}/><span>{label}</span></button>)}</nav>}

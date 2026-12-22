@@ -1,0 +1,10 @@
+export type ZoneKind='study'|'sns'|'sleep'|'normal';
+export type Zone={id:string;name:string;kind:ZoneKind;color:string;icon:string;deleted?:boolean};
+export type ClassNode={id:string;zoneId:string;parentId:string|null;name:string;color?:string;icon?:string;deleted?:boolean};
+export type Goal={id:string;text:string;done:boolean};
+export type TimerMode='countup'|'countdown'|'sns';
+export type ActiveTimer={id:string;zoneId:string;zoneName:string;zoneKind:ZoneKind;nodeId?:string;classificationPath?:string[];mode:TimerMode;startedAt:number;plannedSeconds?:number;phase?:'work'|'interval';cycle?:boolean;recordedThrough?:number;snsStartBalance?:number;hidden?:boolean;declaration?:string};
+export type RecordItem={id:string;zoneId:string;zoneName:string;zoneKind:ZoneKind;startAt:number;endAt:number;studySeconds:number;snsUsedSeconds:number;nodeId?:string;classificationPath?:string[]};
+export type SiteRule={id:string;host:string;mode:'always'|'zones'|'off';zoneIds:string[]};
+export type TimeNote={id:string;minute:number;kind:'memo'|'plan';text:string};
+export type Persisted={schemaVersion:number;idleSince?:number;_syncRevision?:number;freeDeclaration?:string;zones:Zone[];classNodes:ClassNode[];goals:Record<string,Goal[]>;goalClaims:Record<string,boolean>;snsBalance:number;records:RecordItem[];activeTimer:ActiveTimer|null;siteRules:SiteRule[]};
