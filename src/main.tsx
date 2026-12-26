@@ -1,2 +1,2 @@
-import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import {AppProvider} from './contexts/AppContext';import './styles/app.css';import './styles/themes.css';import {ThemeProvider} from './contexts/ThemeContext';
+import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import {AppProvider} from './contexts/AppContext';import './styles/app.css';import './styles/themes.css';import './styles/shell.css';import {ThemeProvider} from './contexts/ThemeContext';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><ThemeProvider><AppProvider><App/></AppProvider></ThemeProvider></React.StrictMode>);

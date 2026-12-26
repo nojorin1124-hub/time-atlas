@@ -40,6 +40,8 @@ export const finishEntertainment=onCall(async req=>{
  });
 });
 const tools=[
+ {name:'list_plans',description:'指定日の予定を取得します。',inputSchema:{type:'object',properties:{date:{type:'string'}},required:['date'],additionalProperties:false}},
+ {name:'add_plan',description:'本人が確認した予定を登録します。',inputSchema:{type:'object',properties:{date:{type:'string'},minute:{type:'integer'},text:{type:'string'},requestId:{type:'string'}},required:['date','minute','text','requestId'],additionalProperties:false}},
  {name:'get_context',description:'生活記録と付与残高を取得します。',inputSchema:{type:'object',properties:{},additionalProperties:false}},
  {name:'grant_entertainment',description:'本人の申請を検討し、承認した娯楽時間を一度だけ追加します。',inputSchema:{type:'object',properties:{requestId:{type:'string'},seconds:{type:'integer',minimum:1,maximum:MAX},reason:{type:'string'}},required:['requestId','seconds','reason'],additionalProperties:false}}
 ];
@@ -59,7 +61,16 @@ export const aiBridge=onRequest({secrets:[aiConfig],cors:false},async(req,res)=>
  if(method!=='tools/call')return res.json({jsonrpc:'2.0',id,error:{code:-32601,message:'Method not found'}});
  try{
   let data;
-  if(params?.name==='get_context'){
+  if(params?.name==='list_plans'||params?.name==='add_plan'){
+   const a=params.arguments||{};
+   if(typeof a.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(a.date)||!Number.isFinite(Date.parse(a.date))||new Date(a.date).toISOString().slice(0,10)!==a.date)throw Error('日付が不正です');
+   const ref=user(config.uid).collection('calendarDays').doc(a.date);
+   if(params.name==='list_plans'){const d=(await ref.get()).data()||{};data=(d.notes||[]).filter(n=>n.kind==='plan')}
+   else {
+    if(!Number.isInteger(a.minute)||a.minute<0||a.minute>1439||typeof a.text!=='string'||!a.text.trim()||a.text.length>2000||typeof a.requestId!=='string'||!/^[a-zA-Z0-9_-]{8,100}$/.test(a.requestId))throw Error('予定の形式が不正です');
+    data=await db.runTransaction(async tx=>{const snap=await tx.get(ref),d=snap.data()||{},notes=d.notes||[];const old=notes.find(n=>n.id==='ai-'+a.requestId);if(old){if(old.text!==a.text.trim()||old.minute!==a.minute)throw Error('申請IDが重複しています');return old}const note={id:'ai-'+a.requestId,minute:a.minute,kind:'plan',text:a.text.trim()};tx.set(ref,{notes:[...notes,note],_syncRevision:(d._syncRevision||0)+1},{merge:true});return note});
+   }
+  }else if(params?.name==='get_context'){ 
    const [u,e]=await Promise.all([user(config.uid).get(),entitlement(config.uid).get()]);
    const s=u.data()||{};
    data={date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}),records:(s.records||[]).filter(r=>r.endAt>Date.now()-7*86400000),goals:s.goals||{},activeTimer:s.activeTimer||null,availableSeconds:e.data()?.availableSeconds||0};

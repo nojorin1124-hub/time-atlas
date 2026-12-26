@@ -1,6 +1,6 @@
 import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
 export type Theme={id:string;name:string;preview:string;accent:string;bg:string;art?:string;portrait?:string};
-const builtins:Theme[]=[{id:'io',name:'Io Edition',preview:'/themes/io-bg.webp',accent:'#00dcd0',bg:'#032c40'},{id:'raeve',name:'RAEVE · Maeve',preview:'/themes/raeve-art-v21.webp',accent:'#fa3ad8',bg:'#140923'},{id:'default',name:'Time Atlas',preview:'',accent:'#3f8ff7',bg:'#edf5ff'},{id:'pastel',name:'Dreamscape · Pastel',preview:'/themes/pastel-art.webp',accent:'#b88ce8',bg:'#f9efff'}];
+const builtins:Theme[]=[{id:'io',name:'Io Edition',preview:'/themes/io-bg.webp',accent:'#00dcd0',bg:'#032c40'},{id:'raeve',name:'RAEVE · Maeve',preview:'/themes/raeve-art-v21.webp',accent:'#fa3ad8',bg:'#140923'},{id:'default',name:'標準',preview:'',accent:'#3f8ff7',bg:'#edf5ff'},{id:'pastel',name:'Dreamscape · Pastel',preview:'/themes/pastel-art.webp',accent:'#b88ce8',bg:'#f9efff'}];
 const KEY='ta-custom-themes-v1';const CHOICE='ta-theme-v1';
 const get=(key:string,fallback:string)=>{try{return localStorage.getItem(key)||fallback}catch{return fallback}};
 const isColor=(s:unknown):s is string=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);

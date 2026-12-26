@@ -1,0 +1,29 @@
+/* Responsive application shell */
+.atlas-shell{--sidebar:208px;padding-left:var(--sidebar);padding-bottom:30px}
+.atlas-shell.nav-collapsed{--sidebar:70px}
+.atlas-shell main{max-width:1400px}
+.atlas-shell .shell-nav{position:fixed;inset:0 auto 0 0;transform:none;width:var(--sidebar);height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;border-radius:0;padding:18px 10px;background:var(--card);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent)}
+.atlas-shell .shell-nav button{min-width:0;width:100%;flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:13px;font-size:14px;color:var(--ink)}
+.atlas-shell .shell-nav button.active{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.nav-collapsed .shell-nav button span{display:none}
+.atlas-shell .brandbar{padding:16px 22px}
+.home-timer{margin-top:24px}
+.home-timer .page{padding:0}
+.home .hero{min-height:320px;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--blue) 40%,transparent)}
+.home .hero-copy{position:relative;z-index:1}
+.calendar-only .diary-card,.diary-only .calendar{display:none}
+.diary-only .diary-card{max-width:780px;margin:auto}
+.calendar-page .timeline-labels,.calendar-page .timeline-board{display:grid;grid-template-columns:65px minmax(85px,1fr) minmax(85px,1fr) minmax(85px,1fr)}
+.timeline-plans{position:relative;border-right:1px solid #a1aec544}
+.timeline-plans .time-note{left:3px;right:3px;width:calc(100% - 6px);overflow:hidden;text-align:left}
+.calendar-layout{overflow-x:auto}
+.calendar-page .timeline-labels,.calendar-page .timeline-board{min-width:360px}
+@media(max-width:800px){
+ .atlas-shell,.atlas-shell.nav-collapsed{padding-left:0;padding-bottom:90px}
+ .atlas-shell .shell-nav{inset:auto 8px 8px;width:calc(100% - 16px);height:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px;border-radius:18px}
+ .atlas-shell .shell-nav button{flex:1;width:auto;flex-direction:column;gap:3px;padding:7px 2px;font-size:10px;justify-content:center}
+ .atlas-shell .shell-nav .nav-toggle{display:none}
+ .nav-collapsed .shell-nav button span{display:block}
+ .home .hero{min-height:240px}
+ .atlas-shell .brandbar{padding:12px}
+}
